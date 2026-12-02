@@ -98,7 +98,16 @@ def _profile_payload() -> dict:
         "memory_mb": profile.memory_mb,
         "quality_score": profile.quality_score,
         "columns": [c.__dict__ for c in profile.columns],
-        "correlations": s.correlations or [],
+        "correlations": [
+            {
+                "left": p.left,
+                "right": p.right,
+                "method": p.method,
+                "strength": p.strength,
+                "direction": p.direction,
+            }
+            for p in (s.correlations or [])
+        ],
         "recommendations": [r.to_dict() for r in (s.recommendations or [])],
     }
 
@@ -162,17 +171,24 @@ def page_import() -> None:
     up = st.file_uploader(t("imp_upload", lang), type=["csv"], key="uploader")
 
     if up is not None:
-        df, truncated, enc, delim = read_csv_bytes(
-            up.getvalue(), max_rows=int(max_rows),
-            sep=sep_map[sep_label], encoding=enc_value,
-        )
-        s.df = df
-        s.filename = up.name
-        s.profile = None
-        s.correlations = None
-        s.recommendations = None
-        s["_trunc_note"] = t("imp_truncated", lang, rows=int(max_rows)) if truncated else None
-        s["_meta"] = {"enc": enc, "delim": delim}
+        # re-ingest only when a new file (or new read options) arrives, so an
+        # ordinary rerun (e.g. clicking "Profile the dataset") never wipes the
+        # derived state below
+        upload_id = getattr(up, "file_id", None) or (up.name, up.size)
+        full_id = (upload_id, int(max_rows), sep_map[sep_label], enc_value)
+        if s.get("_upload_id") != full_id:
+            df, truncated, enc, delim = read_csv_bytes(
+                up.getvalue(), max_rows=int(max_rows),
+                sep=sep_map[sep_label], encoding=enc_value,
+            )
+            s.df = df
+            s.filename = up.name
+            s.profile = None
+            s.correlations = None
+            s.recommendations = None
+            s["_trunc_note"] = t("imp_truncated", lang, rows=int(max_rows)) if truncated else None
+            s["_meta"] = {"enc": enc, "delim": delim}
+            s["_upload_id"] = full_id
 
     if s.df is not None:
         meta = s.get("_meta", {})
@@ -203,6 +219,7 @@ def page_import() -> None:
                 for key in ("df", "filename", "profile", "correlations", "recommendations", "col_pick"):
                     s[key] = None
                 s["_trunc_note"] = None
+                s["_upload_id"] = None  # let the attached file re-ingest
                 st.rerun()
 
         if s.profile is not None:
