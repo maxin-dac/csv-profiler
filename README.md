@@ -2,11 +2,16 @@
 
 English | [Français](README.fr.md)
 
-CSV Profiler is the entry point of the Data Suite: it profiles a CSV dataset before anything else happens to it. It infers a logical type per column, computes descriptive statistics, detects dominant content patterns (emails, phones, UUIDs, postal codes, ISO dates), scores quality per column and per dataset, measures inter-column correlations, and routes the user to the right suite tool for the next step (csv-cleaner, privacy-risk-lens, data-contract-studio). The generated profile is a decision-support artifact and does not certify correctness or fitness for production use.
+CSV Profiler profiles a CSV dataset before anything else happens to it. It infers a logical type per column, computes descriptive statistics, detects dominant content patterns (emails, phones, UUIDs, postal codes, ISO dates), scores quality per column and per dataset, measures inter-column correlations, and routes the user to the right suite tool for the next step (csv-cleaner, privacy-risk-lens, data-contract-studio). The generated profile is a decision-support artifact and does not certify correctness or fitness for production use.
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat&logo=python&logoColor=white)
 ![Streamlit 1.44+](https://img.shields.io/badge/Streamlit-1.44%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 ![pandas 2.2+](https://img.shields.io/badge/pandas-2.2%2B-150458?style=flat&logo=pandas&logoColor=white)
+![NumPy 1.26+](https://img.shields.io/badge/NumPy-1.26%2B-013243?style=flat&logo=numpy&logoColor=white)
+![charset-normalizer 3.3.2+](https://img.shields.io/badge/charset--normalizer-3.3.2%2B-4B8BBE?style=flat)
+![pytest 8.0+](https://img.shields.io/badge/pytest-8.0%2B-0A9EDC?style=flat&logo=pytest&logoColor=white)
+
+![overview](assets/screenshots/overview.png)
 
 ## Capabilities
 
@@ -19,10 +24,23 @@ CSV Profiler is the entry point of the Data Suite: it profiles a CSV dataset bef
 - Export the full profile and recommendations as JSON, Markdown, HTML, or a columns CSV.
 - Switch the interface between French and English.
 
+## Live demo
+
+Try the app online:
+
+<p align="left">
+  <a href="https://csv-profiler.streamlit.app/" target="_blank">
+    <img src="https://img.shields.io/badge/Open_Streamlit_Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open Streamlit Cloud" />
+  </a>
+</p>
+
 ## Run locally
 
 ```bash
-python -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
+git clone https://github.com/maxin-dac/csv-profiler.git
+cd csv-profiler
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -58,10 +76,6 @@ docker run -p 8501:8501 csv-profiler
 - Pattern detection is regex-based and heuristic; a column flagged `email` is not a proof of personal data - use privacy-risk-lens for a privacy assessment.
 - The profiler never modifies your file.
 
-## Configuration
-
-CSV reading options (row limit, separator, encoding) are available in the Import page. The Streamlit theme lives in `.streamlit/config.toml` and `assets/` (suite-shared styles).
-
 ## Project structure
 
 ```
@@ -72,15 +86,18 @@ core/
   recommendations.py    # suite-oriented recommendations
   io.py                 # CSV reading (encoding/delimiter detection)
 report/exporters.py     # JSON / Markdown / HTML exports
-ui/                     # suite-shared theme, nav, components
+ui/                     # theme, nav, components
 i18n/                   # FR/EN catalogs
 tests/                  # unit tests
 ```
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
 
 ## Author
 
-Part of **La Suite Data** — a family of CSV analysis tools sharing the same UI/UX and architecture.
+Maxime NDACLEU - Data Analyst & BI
+
+![GitHub](https://img.shields.io/badge/GitHub-maxin--dac-181717?style=flat&logo=github&logoColor=white)
+![LinkedIn](https://img.shields.io/badge/LinkedIn-maximendacleu-0A66C2?style=flat&logo=linkedin&logoColor=white)

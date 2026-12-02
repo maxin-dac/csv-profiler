@@ -2,11 +2,16 @@
 
 [Français] | [English](README.md)
 
-CSV Profiler est le point d’entrée de la Data Suite : il profile un dataset CSV avant toute autre manipulation. Il infère un type logique par colonne, calcule les statistiques descriptives, détecte les motifs de contenu dominants (emails, téléphones, UUID, codes postaux, dates ISO), attribue un score de qualité par colonne et par dataset, mesure les corrélations inter-colonnes et oriente l’utilisateur vers le bon outil de la suite (csv-cleaner, privacy-risk-lens, data-contract-studio). Le profil généré est une aide à la décision et ne certifie ni l’exactitude ni l’adéquation à un usage en production.
+CSV Profiler profile un dataset CSV avant toute autre manipulation. Il infère un type logique par colonne, calcule les statistiques descriptives, détecte les motifs de contenu dominants (emails, téléphones, UUID, codes postaux, dates ISO), attribue un score de qualité par colonne et par dataset, mesure les corrélations inter-colonnes et oriente l’utilisateur vers le bon outil de la suite (csv-cleaner, privacy-risk-lens, data-contract-studio). Le profil généré est une aide à la décision et ne certifie ni l’exactitude ni l’adéquation à un usage en production.
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat&logo=python&logoColor=white)
 ![Streamlit 1.44+](https://img.shields.io/badge/Streamlit-1.44%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 ![pandas 2.2+](https://img.shields.io/badge/pandas-2.2%2B-150458?style=flat&logo=pandas&logoColor=white)
+![NumPy 1.26+](https://img.shields.io/badge/NumPy-1.26%2B-013243?style=flat&logo=numpy&logoColor=white)
+![charset-normalizer 3.3.2+](https://img.shields.io/badge/charset--normalizer-3.3.2%2B-4B8BBE?style=flat)
+![pytest 8.0+](https://img.shields.io/badge/pytest-8.0%2B-0A9EDC?style=flat&logo=pytest&logoColor=white)
+
+![aperçu](assets/screenshots/aperçu.png)
 
 ## Fonctionnalités
 
@@ -19,10 +24,23 @@ CSV Profiler est le point d’entrée de la Data Suite : il profile un dataset C
 - Export du profil complet et des recommandations en JSON, Markdown, HTML ou CSV de colonnes.
 - Interface commutable entre français et anglais.
 
+## Démo en ligne
+
+Tester l'application en ligne :
+
+<p align="left">
+  <a href="https://csv-profiler.streamlit.app/" target="_blank">
+    <img src="https://img.shields.io/badge/Ouvrir_Streamlit_Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Ouvrir Streamlit Cloud" />
+  </a>
+</p>
+
 ## Exécution en local
 
 ```bash
-python -m venv .venv && source .venv/bin/activate  # Windows : .venv\Scripts\activate
+git clone https://github.com/maxin-dac/csv-profiler.git
+cd csv-profiler
+python -m venv .venv
+source .venv/bin/activate  # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -58,10 +76,6 @@ docker run -p 8501:8501 csv-profiler
 - La détection de motifs est heuristique (regex) ; une colonne marquée `email` n’est pas une preuve de données personnelles — utilisez privacy-risk-lens pour une évaluation de confidentialité.
 - Le profileur ne modifie jamais votre fichier.
 
-## Configuration
-
-Les options de lecture CSV (limite de lignes, séparateur, encodage) sont disponibles sur la page Import. Le thème Streamlit vit dans `.streamlit/config.toml` et `assets/` (styles partagés de la suite).
-
 ## Structure du projet
 
 ```
@@ -72,15 +86,18 @@ core/
   recommendations.py    # recommandations orientées suite
   io.py                 # lecture CSV (détection encodage/séparateur)
 report/exporters.py     # exports JSON / Markdown / HTML
-ui/                     # thème, navigation, composants (partagés suite)
+ui/                     # thème, navigation, composants
 i18n/                   # catalogues FR/EN
 tests/                  # tests unitaires
 ```
 
 ## Licence
 
-MIT — voir [LICENSE](LICENSE).
+MIT - voir [LICENSE](LICENSE).
 
 ## Auteur
 
-Fait partie de **La Suite Data** — une famille d’outils d’analyse CSV partageant la même UI/UX et la même architecture.
+Maxime NDACLEU - Data Analyst & BI
+
+![GitHub](https://img.shields.io/badge/GitHub-maxin--dac-181717?style=flat&logo=github&logoColor=white)
+![LinkedIn](https://img.shields.io/badge/LinkedIn-maximendacleu-0A66C2?style=flat&logo=linkedin&logoColor=white)
